@@ -1,0 +1,58 @@
+# backend/requirements.txt
+# ============================================================================
+# ELSA Backend Dependencies - Pinned for Reproducibility
+# Install: pip install -r requirements.txt
+# ============================================================================
+
+# ── FastAPI & Server ─────────────────────────────────────────────────────
+fastapi==0.109.2
+uvicorn[standard]==0.27.1
+websockets==12.0
+python-dotenv==1.0.1
+pydantic==2.5.3
+
+# ── PyTorch & Transformers (CUDA 12.1 compatible) ────────────────────────
+# For CPU-only: remove --extra-index-url and use torch==2.1.0+cpu
+torch==2.1.0
+--extra-index-url https://download.pytorch.org/whl/cu121
+torchaudio==2.1.0
+torchvision==0.16.0
+
+transformers==4.37.2
+accelerate==0.26.1
+bitsandbytes==0.42.0
+sentencepiece==0.1.99
+
+# ── Text-to-Speech (Coqui TTS) ──────────────────────────────────────────
+TTS==0.22.0
+# Note: TTS requires specific PyTorch version - do not upgrade arbitrarily
+
+# ── RAG & Vector Database ───────────────────────────────────────────────
+langchain==0.1.4
+langchain-community==0.0.16
+chromadb==0.4.22
+sentence-transformers==2.3.1
+
+# ── Video Processing (Hallo dependencies) ───────────────────────────────
+# Install Hallo separately: cd backend/hallo && pip install -r requirements.txt
+# These are shared dependencies:
+diffusers==0.25.1
+opencv-python==4.9.0.80
+imageio[ffmpeg]==2.33.1
+av==11.0.0
+
+# ── Utilities & Monitoring ──────────────────────────────────────────────
+numpy==1.26.3
+scipy==1.12.0
+pillow==10.2.0
+pynvml==11.5.0  # GPU monitoring
+
+# ── Development & Testing ───────────────────────────────────────────────
+pytest==7.4.4
+pytest-asyncio==0.23.4
+httpx==0.26.0  # For API testing
+
+# ── Optional: Production Enhancements ───────────────────────────────────
+# gunicorn==21.2.0  # For production ASGI server
+# prometheus-fastapi-instrumentator==6.1.0  # Metrics export
+# sentry-sdk[fastapi]==1.39.2  # Error tracking
